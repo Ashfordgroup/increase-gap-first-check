@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Increase Gap, First Check — The Buyer's Edge</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.55;color:#1a1a1a}h1{line-height:1.2}fieldset{margin:1rem 0}label{display:block;margin:.5rem 0}.out{border:2px solid #333;padding:1rem;margin:1rem 0}small{color:#555}</style></head>
+<body>
+<h1>Increase Gap, First Check</h1>
+<p><small>From The Buyer's Edge. Last updated December 30, 2026. Free, no signup, nothing you enter leaves this page.</small></p>
+<p>January increases rarely arrive one at a time, and they rarely match the increase you plan to pass on. A supplier raises a material price by one percentage, you raise your selling price by a smaller one, and the difference does not show up as a single bad invoice. It shows up as a margin that is a little thinner on every unit, all year. This check makes that difference visible before the year starts. Enter one product's price, its unit cost, the share of that cost exposed to the announced increase, the increase itself, the price increase you plan, and how many units you sell in a year. The tool returns the new margin in dollars and percent, the gap in margin points, the annual dollars at risk on that product, and the two prices that would hold your margin — one that holds the same margin dollars, and one that holds the same margin percent. They are not the same number, and the difference between them is usually where the argument starts.</p>
+<p>The pattern behind this check is in the National Association of Manufacturers' fourth-quarter 2026 Outlook Survey of 204 United States manufacturers, fielded November 3 to 19, 2026. Respondents expected raw material and other input costs to rise 4.9 percent over the next 12 months, while expecting their own prices to rise only 3.9 percent. Among manufacturers with fewer than 50 employees the gap was wider: input costs expected up 6.4 percent, own prices up only 5.1 percent, and 81.8 percent of those small firms named increased raw material costs a top challenge, the highest share of any size group. Those are expectations from a survey, not a forecast for your shop, and only 33 of the 204 responses came from firms under 50 employees, so treat the small-firm figures as a signal, not a measurement. The point stands at any size: a small business with one buyer and an owner setting prices feels a one-point margin gap directly in cash, while a medium-sized business with a purchasing team and a price list feels it across every product the same input touches. Either way, the arithmetic is per product, and it is better run in December than discovered in March.</p>
+<form id="f">
+<fieldset><legend>One product, your own numbers</legend>
+<label>Current selling price per unit ($) <input type="number" id="price" min="0" step="0.01" value="100"></label>
+<label>Current unit cost ($) <input type="number" id="unitCost" min="0" step="0.01" value="80"></label>
+<label>Share of unit cost exposed to the announced increase (percent, 0 to 100) <input type="number" id="materialSharePct" min="0" max="100" step="0.1" value="50"></label>
+<label>Announced input increase (percent) <input type="number" id="inputIncreasePct" min="0" step="0.1" value="10"></label>
+<label>Price increase you plan to pass on (percent) <input type="number" id="plannedIncreasePct" min="0" step="0.1" value="3"></label>
+<label>Units sold per year <input type="number" id="annualUnits" min="1" step="1" value="10000"></label>
+</fieldset>
+<button type="button" id="go">Check the gap</button>
+</form>
+<div class="out" id="out" aria-live="polite">Enter your numbers above and press Check the gap.</div>
+<h2>Worked example</h2>
+<p>A product sells for $100 with a unit cost of $80, so the margin is $20, or 20 percent. Half the unit cost is exposed to an announced 10 percent input increase, so the new unit cost is $84. The planned selling-price increase is 3 percent, to $103. The new margin is $19, or 18.45 percent — a gap of 1.55 margin points, and at 10,000 units a year, $10,000 of annual margin at risk on this one product. Holding the same $20 margin dollars takes a price of $104, a 4 percent increase. Holding the same 20 percent margin takes $105, a 5 percent increase. Neither figure says what a customer will accept. Both say what standing still costs, which is the number the pricing conversation usually lacks.</p>
+<h2>Questions</h2>
+<p><strong>Why two hold prices?</strong> Holding margin dollars and holding margin percent are different targets. The dollar target keeps the same profit per unit. The percent target also grows the dollar margin as the price rises, so it is always the higher of the two when costs rise. Owners often mean the first and quote the second, or the reverse. Naming which one you are defending ends a common source of confusion in the room.</p>
+<p><strong>What does this tool not model?</strong> It applies the announced increase only to the share of unit cost you marked as exposed. It does not model freight, labour, energy, volume changes, customer pushback, or a supplier increasing a second time. Run it once per product and once per announced increase, and treat the result as the floor of the conversation, not the whole of it.</p>
+<p><strong>Does a margin-holds result mean the price is right?</strong> No. It means the planned increase covers the modelled input increase on these numbers. Whether the market accepts the planned price, and whether other costs move, are separate questions this check does not answer.</p>
+<p><small>This is a planning aid, not professional, legal, or financial advice. Survey figures are the National Association of Manufacturers' fourth-quarter 2026 Outlook Survey expectations as reported; your own contracts and quotes are the authority for your numbers.</small></p>
+<script src="core.js"></script>
+<script>
+document.getElementById('go').addEventListener('click', function () {
+  var r = window.IncreaseGapFirstCheck.evaluate({
+    price: document.getElementById('price').value,
+    unitCost: document.getElementById('unitCost').value,
+    materialSharePct: document.getElementById('materialSharePct').value,
+    inputIncreasePct: document.getElementById('inputIncreasePct').value,
+    plannedIncreasePct: document.getElementById('plannedIncreasePct').value,
+    annualUnits: document.getElementById('annualUnits').value
+  });
+  var out = document.getElementById('out');
+  if (r.verdict === 'INCOMPLETE') { out.textContent = r.headline; return; }
+  out.textContent = r.verdict + ' — ' + r.headline + ' Current margin: $' + r.curMargin + ' (' + r.curPct + '%). New unit cost: $' + r.newCost + '. New price: $' + r.newPrice + '. New margin: $' + r.newMargin + ' (' + r.newPct + '%). Gap: ' + r.gapPoints + ' margin point(s). Annual margin at risk: $' + r.atRisk + '. Price to hold margin dollars: $' + r.holdDollarPrice + ' (+' + r.holdDollarPct + '%). Price to hold margin percent: $' + r.holdPctPrice + ' (+' + r.holdPctPct + '%).';
+});
+</script>
+</body></html>
