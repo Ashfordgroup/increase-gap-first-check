@@ -5,14 +5,14 @@
 // Hold-dollar price = newCost + current margin dollars.
 // Hold-percent price = newCost / (1 - current margin percent).
 (function (root) {
-  function num(v) { var n = Number(v); return isFinite(n) ? n : null; }
+  function num(v) { if (typeof v === 'string' && v.trim() === '') return null; var n = Number(v); return isFinite(n) ? n : null; }
   function evaluate(input) {
     input = input || {};
     var price = num(input.price), cost = num(input.unitCost), share = num(input.materialSharePct),
         inc = num(input.inputIncreasePct), planned = num(input.plannedIncreasePct), units = num(input.annualUnits);
     if (price === null || cost === null || share === null || inc === null || planned === null || units === null ||
-        price <= 0 || cost < 0 || cost >= price || share < 0 || share > 100 || inc < 0 || planned < 0 || units <= 0) {
-      return { verdict: 'INCOMPLETE', headline: 'Enter a price above 0, a unit cost below the price, a material share between 0 and 100 percent, increases of 0 or more, and annual units above 0.' };
+        price <= 0 || cost <= 0 || cost >= price || share < 0 || share > 100 || inc < 0 || planned < 0 || units <= 0 || Math.floor(units) !== units) {
+      return { verdict: 'INCOMPLETE', headline: 'Enter a price above 0, a unit cost above 0 and below the price, a material share between 0 and 100 percent, increases of 0 or more, and a whole number of annual units above 0.' };
     }
     var curMargin = price - cost;
     var curPct = curMargin / price * 100;
